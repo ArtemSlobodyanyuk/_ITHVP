@@ -1,0 +1,39 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:TaskManager"
+        x:Class="TaskManager.MainWindow"
+        Title="Менеджер завдань" Width="720" Height="490"
+        MinWidth="420" MinHeight="350"
+        WindowStartupLocation="CenterScreen"
+        Background="#171B23">
+    <Grid Margin="24" RowDefinitions="Auto,Auto,Auto,*,Auto" RowSpacing="14">
+        <StackPanel Spacing="5">
+            <TextBlock Text="Менеджер завдань" FontSize="28" FontWeight="Bold"/>
+            <TextBlock x:Name="CounterText" Foreground="#9FB5D4" FontSize="15"/>
+        </StackPanel>
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <TextBox x:Name="TaskInput" Watermark="Введіть нове завдання..."
+                     KeyDown="TaskInput_KeyDown"/>
+            <Button Grid.Column="1" Content="Додати" Click="Add_Click"
+                    Classes="accent" Padding="20,8"/>
+        </Grid>
+        <TextBlock Grid.Row="2" x:Name="StatusText" Foreground="#F1B2A6"
+                   TextWrapping="Wrap" MinHeight="20"/>
+        <ListBox Grid.Row="3" x:Name="TaskList" SelectionMode="Single"
+                 Background="#202631" BorderBrush="#354153" BorderThickness="1"
+                 SelectionChanged="TaskList_SelectionChanged">
+            <ListBox.ItemTemplate>
+                <DataTemplate x:DataType="local:TaskItem">
+                    <CheckBox IsChecked="{Binding IsCompleted, Mode=TwoWay}"
+                              Content="{Binding Title}" Margin="4,3"/>
+                </DataTemplate>
+            </ListBox.ItemTemplate>
+        </ListBox>
+        <Grid Grid.Row="4" ColumnDefinitions="*,Auto" ColumnSpacing="12">
+            <TextBlock VerticalAlignment="Center" Foreground="#9FB5D4"
+                       Text="Позначте виконані завдання" TextWrapping="Wrap"/>
+            <Button Grid.Column="1" x:Name="DeleteButton" Content="Видалити"
+                    Click="Delete_Click" IsEnabled="False" Padding="20,8"/>
+        </Grid>
+    </Grid>
+</Window>
