@@ -1,0 +1,19 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="using:TaskManager"
+             x:Class="TaskManager.TaskItemControl" x:Name="ItemControl">
+    <Border Margin="0,0,0,8" Padding="12" CornerRadius="8"
+            Background="#202631" BorderBrush="#354153" BorderThickness="1">
+        <Grid ColumnDefinitions="*,Auto,Auto,Auto" ColumnSpacing="12">
+            <TextBlock Text="{Binding #ItemControl.Title}" TextWrapping="Wrap"
+                       VerticalAlignment="Center"/>
+            <CheckBox Grid.Column="1" AutomationProperties.Name="Виконано"
+                      IsChecked="{Binding #ItemControl.IsCompleted, Mode=TwoWay}"
+                      VerticalAlignment="Center"/>
+            <local:TaskStatusBadge Grid.Column="2" IsCompleted="{Binding #ItemControl.IsCompleted}"
+                                   VerticalAlignment="Center"/>
+            <Button Grid.Column="3" Content="Видалити" Click="Delete_Click"
+                    VerticalAlignment="Center"/>
+        </Grid>
+    </Border>
+</UserControl>

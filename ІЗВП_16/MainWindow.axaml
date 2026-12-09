@@ -1,0 +1,37 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:TaskManager"
+        x:Class="TaskManager.MainWindow"
+        Title="Менеджер завдань" Width="720" Height="490"
+        MinWidth="520" MinHeight="350"
+        WindowStartupLocation="CenterScreen"
+        Background="#171B23">
+    <Grid Margin="24" RowDefinitions="Auto,Auto,Auto,*" RowSpacing="14">
+        <StackPanel Spacing="5">
+            <TextBlock Text="Менеджер завдань" FontSize="28" FontWeight="Bold"/>
+            <TextBlock x:Name="CounterText" Foreground="#9FB5D4" FontSize="15"/>
+        </StackPanel>
+        <Grid Grid.Row="1" ColumnDefinitions="*,Auto" ColumnSpacing="10">
+            <TextBox x:Name="TaskInput" Watermark="Введіть нове завдання..."
+                     KeyDown="TaskInput_KeyDown"/>
+            <Button Grid.Column="1" Content="Додати" Click="Add_Click"
+                    Classes="accent" Padding="20,8"/>
+        </Grid>
+        <StackPanel Grid.Row="2" MinHeight="20">
+            <TextBlock x:Name="StatusText" Foreground="#F1B2A6" TextWrapping="Wrap"
+                       IsVisible="{Binding !!#StatusText.Text}"/>
+            <TextBlock x:Name="StorageStatusText" Foreground="#F1B2A6" TextWrapping="Wrap"
+                       IsVisible="{Binding !!#StorageStatusText.Text}"/>
+        </StackPanel>
+        <ScrollViewer Grid.Row="3" HorizontalScrollBarVisibility="Disabled">
+            <ItemsControl x:Name="TaskList">
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate x:DataType="local:TaskItem">
+                        <local:TaskItemControl Title="{Binding Title}"
+                                               IsCompleted="{Binding IsCompleted, Mode=TwoWay}"/>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</Window>

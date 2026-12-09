@@ -1,0 +1,54 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:local="using:UserDirectory"
+        x:Class="UserDirectory.MainWindow"
+        Title="Довідник користувачів" Width="790" Height="520"
+        MinWidth="640" MinHeight="420" WindowStartupLocation="CenterScreen"
+        Background="#171B23">
+    <Grid Margin="24" RowDefinitions="Auto,*,Auto" RowSpacing="18">
+        <Grid ColumnDefinitions="*,Auto" ColumnSpacing="16">
+            <StackPanel Spacing="5">
+                <TextBlock Text="Довідник користувачів" FontSize="27" FontWeight="Bold"/>
+                <TextBlock x:Name="CountText" Text="Отримано користувачів: 0" Foreground="#AABBD4"/>
+            </StackPanel>
+            <Button Grid.Column="1" x:Name="LoadButton" Content="Завантажити користувачів"
+                    Click="Load_Click" Classes="accent" Padding="16,8" VerticalAlignment="Center"/>
+        </Grid>
+        <Grid Grid.Row="1" ColumnDefinitions="*,*" ColumnSpacing="16">
+            <ListBox x:Name="UserList" AutomationProperties.Name="Користувачі"
+                     SelectionChanged="UserList_SelectionChanged"
+                     Background="#202631" BorderBrush="#354153" BorderThickness="1"
+                     CornerRadius="8" Padding="5">
+                <ListBox.ItemTemplate>
+                    <DataTemplate x:DataType="local:DirectoryUser">
+                        <TextBlock Text="{Binding Name}" TextWrapping="Wrap" Margin="4,3"/>
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
+            <Border Grid.Column="1" Background="#202631" BorderBrush="#354153"
+                    BorderThickness="1" CornerRadius="8" Padding="18">
+                <StackPanel Spacing="14">
+                    <TextBlock Text="Контактні дані" FontSize="19" FontWeight="SemiBold"/>
+                    <TextBlock x:Name="SelectionHint" Text="Виберіть користувача зі списку."
+                               TextWrapping="Wrap" Foreground="#AABBD4"/>
+                    <StackPanel x:Name="ContactDetails" IsVisible="False" Spacing="12">
+                        <StackPanel Spacing="3">
+                            <TextBlock Text="Ім’я" Foreground="#AABBD4"/>
+                            <TextBlock x:Name="NameText" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <StackPanel Spacing="3">
+                            <TextBlock Text="Email" Foreground="#AABBD4"/>
+                            <TextBlock x:Name="EmailText" TextWrapping="Wrap"/>
+                        </StackPanel>
+                        <StackPanel Spacing="3">
+                            <TextBlock Text="Місто" Foreground="#AABBD4"/>
+                            <TextBlock x:Name="CityText" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </Grid>
+        <TextBlock Grid.Row="2" x:Name="StatusText" Text="Готово до завантаження."
+                   Foreground="#C5D5ED" TextWrapping="Wrap"/>
+    </Grid>
+</Window>

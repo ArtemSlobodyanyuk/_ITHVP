@@ -1,0 +1,12 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             x:Class="TaskManager.TaskStatusBadge" x:Name="StatusBadge">
+    <Border Padding="8,4" CornerRadius="6" Background="#303C4F">
+        <Panel>
+            <TextBlock Text="Виконано" Foreground="#A5E8C4"
+                       IsVisible="{Binding #StatusBadge.IsCompleted}"/>
+            <TextBlock Text="Не виконано" Foreground="#DBE6F7"
+                       IsVisible="{Binding !#StatusBadge.IsCompleted}"/>
+        </Panel>
+    </Border>
+</UserControl>
